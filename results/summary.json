@@ -1,0 +1,15 @@
+{
+  "project": "ml-intrusion-detection-cicids2017",
+  "headline": "A tuned Random Forest scores F1 0.996 on a random split of CIC-IDS2017, but trained on Monday to Wednesday and tested on Thursday and Friday it falls to F1 0.145 and catches 7.8% of attacks.",
+  "metrics": [
+    { "label": "Random split F1", "value": "0.9960" },
+    { "label": "Time-ordered F1", "value": "0.1449" },
+    { "label": "Time-ordered recall", "value": "0.078" },
+    { "label": "False-positive rate", "value": "0.12% (497 of 427,769)" },
+    { "label": "MCC, random split", "value": "0.9953" },
+    { "label": "Multi-class macro-F1", "value": "0.854" },
+    { "label": "Unseen PortScan detected", "value": "0.002" },
+    { "label": "Flows after cleaning", "value": "2,564,722" }
+  ],
+  "charts": []
+}
