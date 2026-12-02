@@ -9,9 +9,9 @@
 @font-face { font-family: "Carlito"; src: url("fonts/carlito-regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Carlito"; src: url("fonts/carlito-bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
 :root {
-  --bg: #EEF2FB; --surface: #FFFFFF;
-  --ink: #0F1B4D; --ink-2: #2E3D70; --ink-3: #4E5B86; --line: #C3CDE6;
-  --accent: #1E56D6; --green: #0B7A4B; --burgundy: #8E2B57; --amber: #9A5B00;
+  --bg: #FAF6EC; --surface: #FFFFFF;
+  --ink: #10241F; --ink-2: #2D4842; --ink-3: #4C6660; --line: #D9CFB8;
+  --accent: #1A6B43; --green: #1A6B43; --burgundy: #8A2E4F; --amber: #9A5B00;
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -69,6 +69,7 @@ ul.plain { margin: 0; padding-left: 20px; }
 ul.plain li { margin: 0 0 10px; color: var(--ink-2); }
 .upd li { margin-bottom: 14px; }
 footer { padding: 28px 0 40px; color: var(--ink-3); font-size: 15px; }
+/* g-page: a soft vertical gradient behind everything */ html { background: linear-gradient(180deg, #FAF6EC 0%, #EFE8D6 100%) fixed; } body { background: transparent; }
 </style>
 </head>
 <body>
@@ -224,17 +225,17 @@ footer { padding: 28px 0 40px; color: var(--ink-3); font-size: 15px; }
     var cells = "", k = 0;
     for (var i = 0; i < 2; i++) for (var j = 0; j < 2; j++, k++) {
       var ok = i === j, x = 110 + j * 150, y = 40 + i * 110, pct = (100 * c[i][j] / t.support[i]).toFixed(2);
-      cells += '<rect x="' + x + '" y="' + y + '" width="146" height="106" rx="6" fill="' + (ok ? "#0B7A4B" : "#8E2B57") + '"/>' +
+      cells += '<rect x="' + x + '" y="' + y + '" width="146" height="106" rx="6" fill="' + (ok ? "#1A6B43" : "#8A2E4F") + '"/>' +
         '<text x="' + (x + 73) + '" y="' + (y + 30) + '" text-anchor="middle" fill="#FFFFFF" font-size="15">' + (ok ? "✓ " : "✗ ") + names[k][0] + "</text>" +
         '<text x="' + (x + 73) + '" y="' + (y + 60) + '" text-anchor="middle" fill="#FFFFFF" font-size="24" font-weight="700">' + fmt(c[i][j]) + "</text>" +
         '<text x="' + (x + 73) + '" y="' + (y + 86) + '" text-anchor="middle" fill="#FFFFFF" font-size="14">' + pct + "% of " + t.classes[i].toLowerCase() + "</text>";
     }
     var label = "Confusion matrix. " + names.map(function (n, q) { return n[0] + " (" + n[1] + "): " + fmt(c[q >> 1][q & 1]); }).join("; ") + ".";
     return '<svg viewBox="0 0 410 300" width="100%" role="img" aria-label="' + esc(label) + '">' +
-      '<text x="260" y="22" text-anchor="middle" fill="#2E3D70" font-size="15" font-weight="700">Predicted</text>' +
-      '<text x="183" y="292" text-anchor="middle" fill="#2E3D70" font-size="15">Benign</text><text x="333" y="292" text-anchor="middle" fill="#2E3D70" font-size="15">Attack</text>' +
-      '<text x="96" y="98" text-anchor="end" fill="#2E3D70" font-size="15">Benign</text><text x="96" y="208" text-anchor="end" fill="#2E3D70" font-size="15">Attack</text>' +
-      '<text x="18" y="150" text-anchor="middle" fill="#2E3D70" font-size="15" font-weight="700" transform="rotate(-90 18 150)">Actual</text>' + cells + "</svg>";
+      '<text x="260" y="22" text-anchor="middle" fill="#2D4842" font-size="15" font-weight="700">Predicted</text>' +
+      '<text x="183" y="292" text-anchor="middle" fill="#2D4842" font-size="15">Benign</text><text x="333" y="292" text-anchor="middle" fill="#2D4842" font-size="15">Attack</text>' +
+      '<text x="96" y="98" text-anchor="end" fill="#2D4842" font-size="15">Benign</text><text x="96" y="208" text-anchor="end" fill="#2D4842" font-size="15">Attack</text>' +
+      '<text x="18" y="150" text-anchor="middle" fill="#2D4842" font-size="15" font-weight="700" transform="rotate(-90 18 150)">Actual</text>' + cells + "</svg>";
   }
 
   // Integer counts consistent with a 3-decimal printed rate: exact when one integer fits, else a range.
