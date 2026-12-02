@@ -13,7 +13,25 @@ A tuned Random Forest scores **F1 0.996** on a random split of CIC-IDS2017, but 
 | Detection of an unseen family: DoS Hulk / DDoS / PortScan | 0.804 / 0.635 / **0.002** |
 | Attack recall with noise of 0.25 x feature SD | 0.003 (from 0.998) |
 
-Page: https://itsashutoshpsingh.github.io/ml-intrusion-detection-cicids2017/
+**Live page:** https://itsashutoshpsingh.github.io/portfolio/live/ml-intrusion-detection-cicids2017/
+
+![Animated walkthrough of the live page](media/demo.webp)
+
+## How it works
+
+```mermaid
+flowchart LR
+  D["CIC-IDS2017<br/>2,830,743 flows"] --> C["Clean<br/>266,021 duplicates removed"]
+  C --> S["Splits<br/>random, time-ordered,<br/>unseen family"]
+  S --> M["Models<br/>Random Forest and others"]
+  M --> E["Scores<br/>F1 0.996 random split"]
+  E --> X["Stress tests<br/>time split F1 0.14,<br/>noise breaks recall"]
+```
+
+## Screenshots
+
+<p><img src="media/desktop.png" alt="Desktop view" width="70%"> <img src="media/phone.png" alt="Phone view" width="24%"></p>
+
 
 ## What this is
 
