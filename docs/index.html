@@ -5,52 +5,45 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Machine-Learning Intrusion Detection on CIC-IDS2017: what the scores really mean</title>
 <meta name="description" content="Machine-learning intrusion detection on CIC-IDS2017: a 0.996 F1 on a random split falls to 0.145 when tested on later days.">
+<link rel="canonical" href="https://itsashutoshpsingh.github.io/portfolio/live/ml-intrusion-detection-cicids2017/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Machine-Learning Intrusion Detection on CIC-IDS2017: what the scores really mean">
+<meta property="og:description" content="Machine-learning intrusion detection on CIC-IDS2017: a 0.996 F1 on a random split falls to 0.145 when tested on later days.">
+<meta property="og:url" content="https://itsashutoshpsingh.github.io/portfolio/live/ml-intrusion-detection-cicids2017/">
+<meta property="og:image" content="https://itsashutoshpsingh.github.io/portfolio/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 @font-face { font-family: "Carlito"; src: url("fonts/carlito-regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Carlito"; src: url("fonts/carlito-bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
 :root {
-  --bg: #FAF6EC; --surface: #FFFFFF;
-  --ink: #10241F; --ink-2: #2D4842; --ink-3: #4C6660; --line: #D9CFB8;
-  --accent: #1A6B43; --green: #1A6B43; --burgundy: #8A2E4F; --amber: #9A5B00;
+  --bg: var(--c-bg, #FBF8F1); --surface: var(--c-surface-1, #FFFFFF);
+  --ink: var(--c-ink, #171C1A); --ink-2: var(--c-ink-2, #3C4642); --ink-3: var(--c-ink-3, #5A6460); --line: var(--c-line, #DCD6C8);
+  --link: var(--c-glacier, #2F5866); --green: var(--c-green, #1A6B43); --burgundy: var(--c-burgundy, #8A2E4F); --amber: var(--c-amber, #8A5A00);
+  --ui: var(--font-ui, Calibri, "Carlito", "Segoe UI", system-ui, sans-serif); --serif: var(--font-serif, Georgia, "Times New Roman", serif);
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 "Carlito", Calibri, "Segoe UI", sans-serif; }
-a { color: var(--accent); text-underline-offset: 2px; }
-a:focus-visible, select:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-.skip { position: absolute; left: -999px; top: 8px; background: var(--surface); padding: 8px 12px; }
+body { margin: 0; color: var(--ink); font: 17px/1.55 var(--ui); }
+a { color: var(--link); text-underline-offset: 2px; }
+a:focus-visible, select:focus-visible, summary:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--surface); color: var(--link); padding: 8px 12px; }
 .skip:focus { left: 16px; }
-.wrap { max-width: 980px; margin: 0 auto; padding: 0 16px; }
-header { padding: 40px 0 8px; }
-.eyebrow { color: var(--ink-3); font-size: 15px; margin: 0 0 4px; }
-h1 { font-size: clamp(32px, 6vw, 46px); line-height: 1.1; margin: 0 0 12px; }
-h2 { font-size: clamp(24px, 4vw, 30px); line-height: 1.2; margin: 0 0 8px; }
-h3 { font-size: 20px; line-height: 1.25; margin: 0 0 6px; }
-.lede { font-size: 20px; color: var(--ink-2); max-width: 760px; margin: 0; }
-.lede strong { color: var(--ink); }
-section { padding: 28px 0 8px; }
-.intro { color: var(--ink-2); max-width: 760px; margin: 0 0 16px; }
-.grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); }
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px; min-width: 0; }
-.card p { margin: 0 0 10px; color: var(--ink-2); }
-.card p:last-child { margin-bottom: 0; }
-.tag { display: inline-block; font-size: 14px; font-weight: 700; padding: 1px 8px; border-radius: 4px; border: 1px solid currentColor; margin-bottom: 6px; }
-.tag.bad { color: var(--burgundy); } .tag.warn { color: var(--amber); } .tag.good { color: var(--green); }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+h2 { font: 700 clamp(24px, 3.4vw, 30px)/1.2 var(--serif); margin: 0 0 8px; }
+h3 { font-size: 19px; line-height: 1.25; margin: 0 0 6px; }
+section { padding: 16px 0 32px; }
+.intro { color: var(--ink-2); max-width: 68ch; margin: 0 0 16px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px; min-width: 0; }
+.card p, details p { margin: 0 0 10px; color: var(--ink-2); max-width: 68ch; }
 .src { font-size: 14px; color: var(--ink-3); }
 /* bar charts are plain HTML so labels stay readable at 320 px */
-.bars { list-style: none; margin: 10px 0; padding: 0; }
+.bars { list-style: none; margin: 10px 0; padding: 0; max-width: 640px; }
 .bars li { display: grid; grid-template-columns: minmax(84px, 38%) 1fr 4.2em; gap: 8px; align-items: center; margin: 5px 0; font-size: 15px; }
 .bars .lab { color: var(--ink-2); overflow-wrap: anywhere; line-height: 1.2; }
 .bars .track { height: 18px; background: var(--bg); border: 1px solid var(--line); border-radius: 3px; overflow: hidden; }
-.bars .fill { display: block; height: 100%; background: var(--accent); }
+.bars .fill { display: block; height: 100%; background: var(--green); }
 .bars .fill.bad { background: var(--burgundy); } .bars .fill.good { background: var(--green); } .bars .fill.warn { background: var(--amber); }
 .bars .val { font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
-ol.pipe { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); counter-reset: step; }
-ol.pipe li { counter-increment: step; background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--accent); border-radius: 8px; padding: 14px; }
-ol.pipe li::before { content: "Step " counter(step); display: block; font-size: 14px; color: var(--ink-3); font-weight: 700; }
-ol.pipe h3 { font-size: 19px; }
-ol.pipe p { margin: 0 0 8px; font-size: 16px; color: var(--ink-2); }
-ol.pipe .soc { font-size: 15px; color: var(--ink); border-top: 1px solid var(--line); padding-top: 8px; margin: 0; }
 .controls { display: flex; flex-wrap: wrap; gap: 12px 20px; margin-bottom: 16px; }
 .controls label { display: flex; flex-direction: column; font-weight: 700; font-size: 15px; gap: 4px; flex: 1 1 240px; }
 select { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--ink-3); border-radius: 6px; padding: 8px 10px; min-height: 44px; width: 100%; }
@@ -62,88 +55,43 @@ td.n, th.n { text-align: right; }
 .scroll { overflow-x: auto; }
 .scroll table { min-width: 620px; }
 .scroll td.n, .scroll th.n { white-space: nowrap; }
-.scroll:focus-visible { outline: 3px solid var(--accent); }
-svg text { font-family: "Carlito", Calibri, sans-serif; }
+.scroll:focus-visible { outline: 3px solid var(--link); }
+svg text { font-family: var(--ui); }
 .note { background: var(--bg); border-left: 4px solid var(--amber); padding: 10px 12px; margin: 10px 0 0; color: var(--ink-2); font-size: 16px; }
+details { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; margin: 0 0 12px; }
+summary { cursor: pointer; padding: 14px 20px; font-weight: 700; color: var(--ink); }
+details > div { padding: 0 20px 18px; }
+details h3 { margin-top: 18px; }
 ul.plain { margin: 0; padding-left: 20px; }
 ul.plain li { margin: 0 0 10px; color: var(--ink-2); }
-.upd li { margin-bottom: 14px; }
-footer { padding: 28px 0 40px; color: var(--ink-3); font-size: 15px; }
-/* g-page: a soft vertical gradient behind everything */ html { background: linear-gradient(180deg, #FAF6EC 0%, #EFE8D6 100%) fixed; } body { background: transparent; }
+footer { padding: 16px 0 40px; color: var(--ink-3); font-size: 15px; }
+footer p { max-width: 80ch; margin: 0 0 8px; }
+@media (max-width: 640px) { .wrap { padding: 0 16px; } }
 </style>
 </head>
 <body>
-<a class="skip" href="#explorer">Skip to the results explorer</a>
-<header class="wrap">
-  <p class="eyebrow">Technical report, rebuilt as a page · Ashutosh Pal Singh</p>
-  <h1>Machine-Learning Intrusion Detection on CIC-IDS2017</h1>
-  <p class="lede">Machine-learning intrusion detection on CIC-IDS2017. A tuned Random Forest scores <strong>F1 0.996</strong> on a random split, but trained on Monday to Wednesday and tested on Thursday and Friday it falls to <strong>F1 0.145, catching 7.8% of attacks</strong>.</p>
+<header class="brief">
+  <a class="skip" href="#explorer">Skip to the results explorer</a>
+  <p class="brief__kicker">Machine learning for intrusion detection · Public dataset</p>
+  <h1 class="brief__title">A model that looks near perfect fails on later traffic</h1>
+  <p class="brief__lede">A Random Forest model trained to spot network attacks in the public CIC-IDS2017 dataset scores almost perfectly when tested on a random sample. Tested on later days of traffic it has not seen, it catches only 7.8% of attacks.</p>
+  <ul class="brief__nums">
+    <li><strong>0.996</strong> F1 on a random split (F1 combines missed attacks and false alarms; 1 is perfect)</li>
+    <li><strong>0.145</strong> F1 when trained on Monday to Wednesday and tested on Thursday and Friday</li>
+    <li><strong>7.8%</strong> of attacks caught on those later days</li>
+  </ul>
+  <dl class="brief__rows">
+    <div><dt>The problem</dt><dd>CIC-IDS2017 stages each attack on its own day. Shuffle the days together and the test traffic looks like the training traffic, so the score flatters the model.</dd></div>
+    <div><dt>What I did</dt><dd>I compared four models, tuned a Random Forest (many decision trees voting together) and tested it two ways: on a random sample, and on later days in time order. This page rebuilds the report's numbers and checks them against each other.</dd></div>
+    <div><dt>What it shows</dt><dd>Most Thursday and Friday attacks were never seen in training, and the model missed more than nine in ten. A near perfect score here measures memory of known attacks, not readiness for new ones.</dd></div>
+  </dl>
+  <p class="brief__tools"><b>Tools</b>Random Forest · Hist Gradient Boosting · Logistic Regression · MLP neural network</p>
 </header>
 
 <main>
-<section class="wrap" aria-labelledby="mean">
-  <h2 id="mean">What the scores really mean</h2>
-  <p class="intro">The near-perfect numbers measure interpolation inside a known, lab-made mix of attacks. These are the points to weigh before trusting any CIC-IDS2017 score, this one included.</p>
-  <div class="grid">
-    <article class="card">
-      <span class="tag bad">Biggest finding</span>
-      <h3>A random split flatters the model</h3>
-      <ul class="bars" id="chart-time"></ul>
-      <p>CIC-IDS2017 stages each attack on its own day. Shuffle the days together and test flows look like training flows. Split by time and most Thursday and Friday attacks (web attacks, infiltration, botnet, port scan, most DDoS) were never seen in training.</p>
-      <p class="src">Report section 8.1, Table 17</p>
-    </article>
-    <article class="card">
-      <span class="tag bad">Unseen attacks</span>
-      <h3>New attack families slip through</h3>
-      <ul class="bars" id="chart-zero"></ul>
-      <p>Each family was withheld from training, then shown to the model. Volumetric DoS shares paths with other floods; a port scan looks like nothing the forest has learned and is almost never flagged.</p>
-      <p class="src">Report Table 17, Figure 14</p>
-    </article>
-    <article class="card">
-      <span class="tag warn">Class imbalance</span>
-      <h3>Accuracy hides the rare classes</h3>
-      <ul class="bars" id="chart-imb"></ul>
-      <p>83.39% of flows are benign, so a model that never alerts is already 83% accurate. Multi-class accuracy of 0.998 sits beside a macro-F1 of 0.854. The rarest scores rest on tiny test sets: 6 SQL injection flows, 3 Heartbleed flows.</p>
-      <p class="src">Report Tables 5 and 16</p>
-    </article>
-    <article class="card">
-      <span class="tag warn">Dataset artefacts</span>
-      <h3>Lab traffic, known label errors</h3>
-      <p>The data comes from a controlled testbed where attacks and normal traffic separate cleanly, and published work documents labelling and flow-construction errors (see the 2026 update). Destination port is one of the strongest features; where each attack hits a fixed service, that can be a shortcut rather than learned behaviour.</p>
-      <p>Flows carry no payload, which is why brute force, XSS and SQL injection over HTTP blur together (F1 0.737, 0.376 and 0.364).</p>
-      <p class="src">Report sections 1, 6.2, 7.1 and 9</p>
-    </article>
-    <article class="card">
-      <span class="tag good">Leakage controls</span>
-      <h3>What the method got right</h3>
-      <p>The folder with IP addresses, ports and timestamps per flow (GeneratedLabelledFlows) was left out. 266,021 exact duplicate rows were removed before splitting, so no identical flow sits in both train and test. Scaling was fitted inside the pipeline on training data only, and the test set was scored once.</p>
-      <p class="src">Report Tables 2 and 4, section 5.2</p>
-    </article>
-    <article class="card">
-      <span class="tag bad">Adversarial probe</span>
-      <h3>Small noise, large collapse</h3>
-      <ul class="bars" id="chart-adv"></ul>
-      <p>Attack recall as Gaussian noise is added, scaled to each feature's standard deviation. The report notes this noise is physically unrealistic for heavy-tailed features, so it is an upper bound on fragility, not a measured evasion attack.</p>
-      <p class="src">Report Table 22, Figure 15</p>
-    </article>
-  </div>
-</section>
-
-<section class="wrap" aria-labelledby="pipe">
-  <h2 id="pipe">The pipeline, for a SOC lead</h2>
-  <p class="intro">Five steps from capture files to a score. The last line of each step says what it means for the people who would triage the alerts.</p>
-  <ol class="pipe">
-    <li><h3>Data</h3><p>Eight daily CSVs, five days, 2,830,743 flows by 80 columns. Only the identifier-free feature CSVs are used, not the PCAPs.</p><p class="soc">Each row is one connection summarised as numbers, not packets. No payload is ever seen.</p></li>
-    <li><h3>Cleaning</h3><p>Headers stripped, infinite rates set to the median, 266,021 duplicates and 8 constant columns dropped: 2,564,722 flows by 70 features.</p><p class="soc">About 10% of rows were exact repeats. Left in, they would inflate every score.</p></li>
-    <li><h3>Split</h3><p>Stratified 60/20/20: 1,538,833 train, 512,944 validation, 512,945 test, each 16.6% attack. A second, time-ordered test trains on Monday to Wednesday and tests on Thursday and Friday.</p><p class="soc">Only the time-ordered test resembles next week's traffic.</p></li>
-    <li><h3>Models</h3><p>Logistic Regression, Random Forest, Hist Gradient Boosting and a small neural network. Random Forest chosen: 100 trees, depth 16, classes weighted by rarity.</p><p class="soc">Boosting tied on F1 (0.0001 apart); the forest won on calibrated scores and explainable features.</p></li>
-    <li><h3>Evaluation</h3><p>MCC, PR-AUC, false-positive and false-negative rates, a cost-weighted threshold, alert budgets, per-class scores and robustness probes.</p><p class="soc">497 false alarms in 427,769 benign flows, 178 missed attacks in 85,176.</p></li>
-  </ol>
-</section>
-
 <section class="wrap" id="explorer" aria-labelledby="exp">
-  <h2 id="exp">Results explorer</h2>
-  <p class="intro">Every number below is transcribed from the report's tables. Where the report publishes no confusion matrix, none is drawn.</p>
+  <h2 id="exp">Explore the results</h2>
+  <p class="intro">Pick a test and a model. Every number is transcribed from the report's tables; where the report publishes no confusion matrix, none is drawn.</p>
   <div class="card">
     <div class="controls">
       <label>Task<select id="task"></select></label>
@@ -157,29 +105,50 @@ footer { padding: 28px 0 40px; color: var(--ink-3); font-size: 15px; }
   </div>
 </section>
 
-<section class="wrap" aria-labelledby="inc">
-  <h2 id="inc">Where the report disagrees with itself</h2>
-  <p class="intro">Found by recomputing metrics from the report's own counts (see <code>tests/</code>). Flagged here, not corrected.</p>
-  <div class="card"><ul class="plain" id="inc-list"></ul></div>
-</section>
-
-<section class="wrap" aria-labelledby="upd">
-  <h2 id="upd">2026 update</h2>
-  <p class="intro">What has been published since or around this work that changes how to read it. Each source was checked on 2 December 2026.</p>
-  <div class="card">
-    <ul class="plain upd">
-      <li><strong>CIC-IDS2017 labels have been corrected.</strong> Engelen, Rimmer and Joosen (IEEE Security and Privacy Workshops, 2021) found problems in traffic generation, flow construction, feature extraction and labelling, and reconstructed or relabelled more than 20% of the original traffic traces. Every number on this page uses the original labels. <a href="https://lirias.kuleuven.be/retrieve/713070">Paper (KU Leuven repository)</a>.</li>
-      <li><strong>The errors change detection results.</strong> Lanvin et al. (CRiSIS 2022, published by Springer in 2023) report packet misordering, packet duplication and attacks that were run but not labelled, and show significant differences in detection performance once fixed. <a href="https://link.springer.com/chapter/10.1007/978-3-031-31108-6_2">Springer chapter</a>.</li>
-      <li><strong>The random-split trap is a known pitfall.</strong> Arp et al., "Dos and Don'ts of Machine Learning in Computer Security" (USENIX Security 2022, Distinguished Paper), studied 30 papers from top security venues and found that common evaluation pitfalls are widespread and produce unrealistic performance. The 0.996 to 0.145 drop here is one worked example. <a href="https://www.usenix.org/conference/usenixsecurity22/presentation/arp">USENIX page</a>.</li>
-      <li><strong>Adversarial testing has a shared vocabulary.</strong> NIST AI 100-2 E2025 (March 2025) sets out a taxonomy of adversarial machine-learning attacks, including evasion and poisoning, organised by attacker goals, capabilities and knowledge. A realistic evasion test of this detector would be framed that way, rather than as the random noise used in the report. <a href="https://csrc.nist.gov/pubs/ai/100/2/e2025/final">NIST CSRC</a>.</li>
-      <li><strong>Newer data exists from the same lab.</strong> CICIoT2023 from the Canadian Institute for Cybersecurity runs 33 attacks in 7 categories (DDoS, DoS, Recon, Web-based, Brute Force, Spoofing, Mirai) across a topology of 105 IoT devices. Re-testing on a newer, differently built dataset is the obvious next check. <a href="https://www.unb.ca/cic/datasets/iotdataset-2023.html">CIC dataset page</a>.</li>
-    </ul>
-  </div>
+<section class="wrap" aria-labelledby="details">
+  <h2 id="details">Details</h2>
+  <details>
+    <summary>Other weak spots in the scores</summary>
+    <div>
+      <h3>New attack types slip through</h3>
+      <ul class="bars" id="chart-zero"></ul>
+      <p>Each attack type was withheld from training, then shown to the model. A port scan looks like nothing the forest has learned and is almost never flagged. Source: report Table 17, Figure 14.</p>
+      <h3>Accuracy hides the rare attacks</h3>
+      <ul class="bars" id="chart-imb"></ul>
+      <p>83.39% of flows (connections summarised as numbers) are benign, so a model that never alerts is already 83% accurate. The rarest scores rest on tiny test sets: 6 SQL injection flows, 3 Heartbleed flows. Source: report Tables 5 and 16.</p>
+      <h3>Small noise, large collapse</h3>
+      <ul class="bars" id="chart-adv"></ul>
+      <p>Attack recall as random noise is added, scaled to each feature's standard deviation. The report notes this noise is physically unrealistic, so it is an upper bound on fragility, not a measured evasion attack. Source: report Table 22, Figure 15.</p>
+      <h3>Lab traffic</h3>
+      <p>The data comes from a controlled testbed where attacks and normal traffic separate cleanly. Destination port is one of the strongest features, which can be a shortcut rather than learned behaviour.</p>
+      <p>Flows carry no payload, which is why brute force, XSS and SQL injection over HTTP blur together (F1 0.737, 0.376 and 0.364).</p>
+    </div>
+  </details>
+  <details>
+    <summary>How the model was built and checked for leaks</summary>
+    <div>
+      <ul class="plain">
+        <li><strong>Data.</strong> Eight daily CSVs, five days, 2,830,743 flows by 80 columns. Only the identifier-free feature files were used: the folder with IP addresses, ports and timestamps per flow (GeneratedLabelledFlows) was left out.</li>
+        <li><strong>Cleaning.</strong> Infinite rates set to the median; 266,021 exact duplicate rows and 8 constant columns dropped, leaving 2,564,722 flows by 70 features. Duplicates went before splitting, so no identical flow sits in both train and test.</li>
+        <li><strong>Split.</strong> Stratified 60/20/20: 1,538,833 train, 512,944 validation, 512,945 test, each 16.6% attack. Scaling was fitted on training data only, and the test set was scored once.</li>
+        <li><strong>Models.</strong> Logistic Regression, Random Forest, Hist Gradient Boosting and a small neural network. Boosting tied on F1 (0.0001 apart); the forest (100 trees, depth 16, classes weighted by rarity) won on calibrated scores and explainable features.</li>
+        <li><strong>Result on the random split.</strong> 497 false alarms in 427,769 benign flows, 178 missed attacks in 85,176.</li>
+      </ul>
+    </div>
+  </details>
+  <details>
+    <summary>Where the report disagrees with itself</summary>
+    <div>
+      <p>Found by recomputing metrics from the report's own counts (see <code>tests/</code>). Flagged here, not corrected.</p>
+      <ul class="plain" id="inc-list"></ul>
+    </div>
+  </details>
 </section>
 </main>
 
 <footer class="wrap">
-  <p>Built from the technical report alone. The training code is not part of this repository and nothing was re-run here. Data: <a href="https://github.com/itsashutoshpsingh/ml-intrusion-detection-cicids2017/blob/main/data/results.json">data/results.json</a>. Licence: MIT. Font: Carlito (SIL Open Font Licence).</p>
+  <p>Limits: built from the technical report alone; the training code is not in this repository and nothing was re-run here. Every number uses the original labels, and Engelen, Rimmer and Joosen (2021) later relabelled more than 20% of the traffic traces (<a href="https://lirias.kuleuven.be/retrieve/713070">paper</a>).</p>
+  <p>Data: <a href="https://github.com/itsashutoshpsingh/ml-intrusion-detection-cicids2017/blob/main/data/results.json">data/results.json</a>. Licence: MIT. Font: Carlito (SIL Open Font Licence).</p>
 </footer>
 
 <script id="results" type="application/json">{"source":"Transcribed by hand from the technical report 'Machine-Learning Intrusion Detection on the CIC-IDS2017 Flow Dataset' (June 2026). Decimal metrics are kept as strings so the number of printed decimals is preserved. Counts are integers. Nothing here was re-run.","dataset":{"source_ref":"Tables 2, 4 and 5; Figure 5","folder_used":"MachineLearningCVE (CSV)","raw_flows":2830743,"raw_columns":80,"duplicates_removed":266021,"zero_variance_columns_dropped":8,"clean_flows":2564722,"features":70,"attack_flows":425878,"class_counts":{"BENIGN":2138844,"DoS Hulk":172849,"DDoS":128016,"PortScan":90819,"DoS GoldenEye":10286,"FTP-Patator":5933,"DoS slowloris":5385,"DoS Slowhttptest":5228,"SSH-Patator":3219,"Bot":1953,"Web Attack (x3)":2143,"Infiltration":36,"Heartbleed":11}},"split":{"source_ref":"Section 5.1, Figure 5, Table 10","method":"Stratified 60/20/20","train":1538833,"validation":512944,"test":512945,"train_plus_validation":2051777,"heartbleed_train_validation_test":[7,2,2]},"tuning":{"source_ref":"Tables 9, 10 and 21","search":"RandomizedSearchCV, 3-fold stratified CV, scoring macro-F1","selected":{"n_estimators":100,"max_depth":16,"min_samples_split":10,"max_features":"sqrt","class_weight":"balanced"},"cv_folds":["0.9801","0.9900","0.9855"],"cv_mean":"0.9852","cv_sd":"0.0041","train_seconds":94,"model_size_mb":27,"throughput_flows_per_second":890000},"tasks":[{"id":"binary-test","label":"Benign v attack, test set","set_size":512945,"classes":["Benign","Attack"],"support":[427769,85176],"models":[{"id":"rf","name":"Random Forest (tuned)","source_ref":"Tables 12, 13 and 14","metrics":{"accuracy":"0.9987","balanced_accuracy":"0.9984","precision":"0.9942","recall":"0.9979","f1":"0.9960","f1_ci95":["0.9958","0.9963"],"f2":"0.9972","mcc":"0.9953","kappa":"0.9953","roc_auc":"0.9999","pr_auc":"0.9998","fpr":"0.0012","fnr":"0.0021","specificity":"0.9988","npv":"0.9996","g_mean":"0.9984","youden_j":"0.9968","benign_precision":"0.9996","benign_recall":"0.9988","benign_f1":"0.9992"},"confusion":{"source_ref":"Table 13","rows_actual_cols_predicted":[[427272,497],[178,84998]]},"confusion_figure":{"source_ref":"Figure 6","rows_actual_cols_predicted":[[427304,465],[189,84987]],"check":"fig6-matrix"}},{"id":"lr","name":"Logistic Regression","source_ref":"Table 12","metrics":{"accuracy":"0.9397","precision":"0.7422","recall":"0.9762","f1":"0.8432","roc_auc":"0.9878","pr_auc":"0.9464"},"confusion":null}]},{"id":"binary-validation","label":"Benign v attack, validation set (model choice)","set_size":512944,"classes":["Benign","Attack"],"models":[{"id":"lr","name":"Logistic Regression","source_ref":"Table 7","metrics":{"precision":"0.742","recall":"0.978","f1":"0.844","roc_auc":"0.988","pr_auc":"0.947"},"confusion":null},{"id":"rf","name":"Random Forest","source_ref":"Table 7","metrics":{"precision":"0.996","recall":"0.998","f1":"0.9967","roc_auc":"1.000","pr_auc":"0.998"},"confusion":null},{"id":"hgb","name":"Hist Gradient Boosting","source_ref":"Table 7","metrics":{"precision":"0.996","recall":"0.997","f1":"0.9968","roc_auc":"1.000","pr_auc":"0.996"},"confusion":null},{"id":"mlp","name":"MLP (64, 32)","source_ref":"Table 7","metrics":{"precision":"0.995","recall":"0.987","f1":"0.991","roc_auc":"1.000","pr_auc":"0.999"},"confusion":null}]},{"id":"binary-time","label":"Benign v attack, time-ordered (train Mon to Wed, test Thu and Fri)","models":[{"id":"rf","name":"Random Forest (tuned)","source_ref":"Section 8.1, Tables 17 and 22","metrics":{"f1":"0.1449","recall":"0.078"},"confusion":null}]},{"id":"multiclass-test","label":"Attack attribution, 15 classes, test set","set_size":769417,"models":[{"id":"rf","name":"Random Forest (multi-class)","source_ref":"Section 7, Table 16, Figure 11","metrics":{"accuracy":"0.998","macro_f1":"0.854"},"confusion":null,"per_class":[{"class":"BENIGN","precision":"1.000","recall":"0.999","f1":"0.999","support":641653},{"class":"DDoS","precision":"1.000","recall":"1.000","f1":"1.000","support":38405},{"class":"DoS Hulk","precision":"0.994","recall":"0.999","f1":"0.997","support":51855},{"class":"PortScan","precision":"0.989","recall":"1.000","f1":"0.994","support":27246},{"class":"DoS GoldenEye","precision":"0.991","recall":"0.998","f1":"0.994","support":3086},{"class":"FTP-Patator","precision":"0.999","recall":"1.000","f1":"0.999","support":1780},{"class":"SSH-Patator","precision":"0.999","recall":"0.999","f1":"0.999","support":966},{"class":"DoS slowloris","precision":"0.992","recall":"0.994","f1":"0.993","support":1615},{"class":"DoS Slowhttptest","precision":"0.984","recall":"0.995","f1":"0.990","support":1568},{"class":"Bot","precision":"0.681","recall":"0.974","f1":"0.801","support":586},{"class":"Infiltration","precision":"1.000","recall":"0.818","f1":"0.900","support":11},{"class":"Web Attack: Brute Force","precision":"0.722","recall":"0.753","f1":"0.737","support":441},{"class":"Web Attack: XSS","precision":"0.398","recall":"0.357","f1":"0.376","support":196},{"class":"Web Attack: SQL Injection","precision":"0.400","recall":"0.333","f1":"0.364","support":6},{"class":"Heartbleed","precision":"0.667","recall":"0.667","f1":"0.667","support":3}]}]}],"operating_points":{"source_ref":"Table 15","cost_rule":"FN costs 10 x FP","default_cost":2277,"cost_optimal_threshold":"0.33","cost_at_optimal":1236,"points":[{"setting":"Maximum F1","threshold":"0.44","precision":"0.9935","recall":"0.9989"},{"setting":"Recall target of at least 99.5%","threshold":"0.68","precision":"0.9962","recall":"0.995"}],"alert_budget":[{"top_share":0.005,"precision":"1.000","recall":"0.030"},{"top_share":0.01,"precision":"1.000","recall":"0.060"},{"top_share":0.05,"precision":"1.000","recall":"0.301"}]},"robustness":{"source_ref":"Tables 17 and 22, Figures 13 to 15","random_split_f1":"0.9960","time_ordered_f1":"0.1449","time_ordered_recall":"0.078","zero_day_detection":[{"withheld":"DoS Hulk","detected":"0.804"},{"withheld":"DDoS","detected":"0.635"},{"withheld":"PortScan","detected":"0.002"}],"adversarial_recall":[{"noise_sd":0,"recall":"0.998"},{"noise_sd":0.25,"recall":"0.003"},{"noise_sd":0.5,"recall":"0.002"},{"noise_sd":1,"recall":"0.001"},{"noise_sd":2,"recall":"0.000"},{"noise_sd":4,"recall":"0.001"}]},"inconsistencies":[{"check":"fig6-matrix","where":"Figure 6 v Table 13","what":"Figure 6 shows TN 427,304, FP 465, FN 189, TP 84,987. Table 13 shows TN 427,272, FP 497, FN 178, TP 84,998. Both sum to the stated support, but only Table 13 reproduces Table 12 (Figure 6 gives precision 0.9946 and FPR 0.0011, not 0.9942 and 0.0012). The figure probably comes from another run. Table 13 is used everywhere else in this repo."},{"check":"multiclass-split","where":"Table 16 v Section 5.1","what":"The multi-class test set has 769,417 flows, which is 30% of the 2,564,722 cleaned flows, and every class support is 30% of its Table 5 count. The binary work uses a 60/20/20 split with a 512,945-flow test set. So the multi-class model was scored on a different 70/30 hold-out that the report does not describe."},{"check":"youden-j","where":"Table 12","what":"Youden's J is printed as 0.9968. From the Table 13 counts it is 0.99675 (recall 0.99791 plus specificity 0.99884 minus 1), which rounds to 0.9967. A last-digit slip; every other Table 12 metric reproduces exactly."},{"check":null,"where":"Section 7.1 v Figure 11","what":"The text says virtually no confusion enters the benign class. That holds by count, but Figure 11 shows visible BENIGN cells in the Heartbleed, Infiltration and SQL Injection rows, so the few misses on the rarest attacks are mostly called benign."},{"check":null,"where":"Table 10 and Table 21","what":"The 0.9852 cross-validated score is macro-F1, but the report does not say for which task. It matches neither the binary test macro-F1 (0.9976, the mean of 0.9992 and 0.9960 in Table 14) nor the multi-class test macro-F1 (0.854). The search ran on a stratified sample, which may explain part of the gap."},{"check":null,"where":"Table 10","what":"The fold SD of 0.0041 is the population SD (divide by 3, and only once the 4-decimal rounding of the folds is allowed for). The sample SD (divide by 2) would be 0.0050. Not wrong, but worth knowing with only three folds."},{"check":null,"where":"Section 5.1 v Figure 5","what":"The text lists the split as train/test/validation with 1,538,833, 512,944 and 512,945 flows; Figure 5 and Table 7 make 512,944 the validation set and 512,945 the test set."},{"check":null,"where":"Section 5.5 v Table 21","what":"Section 5.5 says 'training at around 890,000 flows per second' under the heading Inference; Table 21 gives the same figure as inference throughput."},{"check":null,"where":"Section 1 v References","what":"Buczak and Guven is cited as 2016 in the text and 2015 in the reference list."}],"notes":["Time-ordered F1 0.1449 with recall 0.078 is only possible if the unrounded recall is at least 0.0781 and precision is at least about 0.93. The report does not print precision for this split: when the forest fires it is almost always right, it just misses more than nine attacks in ten.","The multi-class report publishes Figure 11 as a row-normalised heatmap without cell values, so no 15 x 15 count matrix is redrawn here."]}</script>
@@ -201,7 +170,6 @@ footer { padding: 28px 0 40px; color: var(--ink-3); font-size: 15px; }
     }).join("");
   }
   var rb = R.robustness, mc = task("multiclass-test").models[0];
-  bars("chart-time", [["Random split F1", rb.random_split_f1, "good"], ["Time-ordered F1", rb.time_ordered_f1, "bad"], ["Time-ordered recall", rb.time_ordered_recall, "bad"]]);
   bars("chart-zero", rb.zero_day_detection.map(function (z) { return [z.withheld + " withheld", z.detected, +z.detected < 0.5 ? "bad" : "warn"]; }));
   bars("chart-imb", [["Multi-class accuracy", mc.metrics.accuracy, "good"], ["Multi-class macro-F1", mc.metrics.macro_f1, "warn"],
     ["Recall, top 5% alert budget", R.operating_points.alert_budget[2].recall, "bad"]]);
@@ -225,17 +193,17 @@ footer { padding: 28px 0 40px; color: var(--ink-3); font-size: 15px; }
     var cells = "", k = 0;
     for (var i = 0; i < 2; i++) for (var j = 0; j < 2; j++, k++) {
       var ok = i === j, x = 110 + j * 150, y = 40 + i * 110, pct = (100 * c[i][j] / t.support[i]).toFixed(2);
-      cells += '<rect x="' + x + '" y="' + y + '" width="146" height="106" rx="6" fill="' + (ok ? "#1A6B43" : "#8A2E4F") + '"/>' +
-        '<text x="' + (x + 73) + '" y="' + (y + 30) + '" text-anchor="middle" fill="#FFFFFF" font-size="15">' + (ok ? "✓ " : "✗ ") + names[k][0] + "</text>" +
-        '<text x="' + (x + 73) + '" y="' + (y + 60) + '" text-anchor="middle" fill="#FFFFFF" font-size="24" font-weight="700">' + fmt(c[i][j]) + "</text>" +
-        '<text x="' + (x + 73) + '" y="' + (y + 86) + '" text-anchor="middle" fill="#FFFFFF" font-size="14">' + pct + "% of " + t.classes[i].toLowerCase() + "</text>";
+      cells += '<rect x="' + x + '" y="' + y + '" width="146" height="106" rx="6" style="fill:' + (ok ? "var(--green)" : "var(--burgundy)") + '"/>' +
+        '<text x="' + (x + 73) + '" y="' + (y + 30) + '" text-anchor="middle" style="fill:var(--c-on-accent, #FFFFFF)" font-size="15">' + (ok ? "✓ " : "✗ ") + names[k][0] + "</text>" +
+        '<text x="' + (x + 73) + '" y="' + (y + 60) + '" text-anchor="middle" style="fill:var(--c-on-accent, #FFFFFF)" font-size="24" font-weight="700">' + fmt(c[i][j]) + "</text>" +
+        '<text x="' + (x + 73) + '" y="' + (y + 86) + '" text-anchor="middle" style="fill:var(--c-on-accent, #FFFFFF)" font-size="14">' + pct + "% of " + t.classes[i].toLowerCase() + "</text>";
     }
     var label = "Confusion matrix. " + names.map(function (n, q) { return n[0] + " (" + n[1] + "): " + fmt(c[q >> 1][q & 1]); }).join("; ") + ".";
     return '<svg viewBox="0 0 410 300" width="100%" role="img" aria-label="' + esc(label) + '">' +
-      '<text x="260" y="22" text-anchor="middle" fill="#2D4842" font-size="15" font-weight="700">Predicted</text>' +
-      '<text x="183" y="292" text-anchor="middle" fill="#2D4842" font-size="15">Benign</text><text x="333" y="292" text-anchor="middle" fill="#2D4842" font-size="15">Attack</text>' +
-      '<text x="96" y="98" text-anchor="end" fill="#2D4842" font-size="15">Benign</text><text x="96" y="208" text-anchor="end" fill="#2D4842" font-size="15">Attack</text>' +
-      '<text x="18" y="150" text-anchor="middle" fill="#2D4842" font-size="15" font-weight="700" transform="rotate(-90 18 150)">Actual</text>' + cells + "</svg>";
+      '<text x="260" y="22" text-anchor="middle" style="fill:var(--ink-2)" font-size="15" font-weight="700">Predicted</text>' +
+      '<text x="183" y="292" text-anchor="middle" style="fill:var(--ink-2)" font-size="15">Benign</text><text x="333" y="292" text-anchor="middle" style="fill:var(--ink-2)" font-size="15">Attack</text>' +
+      '<text x="96" y="98" text-anchor="end" style="fill:var(--ink-2)" font-size="15">Benign</text><text x="96" y="208" text-anchor="end" style="fill:var(--ink-2)" font-size="15">Attack</text>' +
+      '<text x="18" y="150" text-anchor="middle" style="fill:var(--ink-2)" font-size="15" font-weight="700" transform="rotate(-90 18 150)">Actual</text>' + cells + "</svg>";
   }
 
   // Integer counts consistent with a 3-decimal printed rate: exact when one integer fits, else a range.
@@ -245,7 +213,7 @@ footer { padding: 28px 0 40px; color: var(--ink-3); font-size: 15px; }
     var pLo = +c.precision - half(c.precision), pHi = Math.min(1, +c.precision + half(c.precision));
     var t0 = Math.ceil(rLo * c.support - 1e-9), t1 = Math.min(c.support, Math.floor(rHi * c.support + 1e-9));
     var f0 = Math.max(0, Math.ceil(t0 / pHi - t0 - 1e-9)), f1 = Math.floor(t1 / pLo - t1 + 1e-9);
-    var rng = function (a, b) { return a === b ? fmt(a) : fmt(a) + "–" + fmt(b); };
+    var rng = function (a, b) { return a === b ? fmt(a) : fmt(a) + " to " + fmt(b); };
     return [rng(t0, t1), rng(c.support - t1, c.support - t0), rng(f0, f1)];
   }
 
