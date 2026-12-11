@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Machine-Learning Intrusion Detection on CIC-IDS2017: what the scores really mean</title>
 <meta name="description" content="Machine-learning intrusion detection on CIC-IDS2017: a 0.996 F1 on a random split falls to 0.145 when tested on later days.">
+<link rel="canonical" href="https://itsashutoshpsingh.github.io/portfolio/live/ml-intrusion-detection-cicids2017/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Machine-Learning Intrusion Detection on CIC-IDS2017: what the scores really mean">
+<meta property="og:description" content="Machine-learning intrusion detection on CIC-IDS2017: a 0.996 F1 on a random split falls to 0.145 when tested on later days.">
+<meta property="og:url" content="https://itsashutoshpsingh.github.io/portfolio/live/ml-intrusion-detection-cicids2017/">
+<meta property="og:image" content="https://itsashutoshpsingh.github.io/portfolio/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 @font-face { font-family: "Carlito"; src: url("fonts/carlito-regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Carlito"; src: url("fonts/carlito-bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
@@ -75,7 +82,7 @@ footer { padding: 28px 0 40px; color: var(--ink-3); font-size: 15px; }
 <body>
 <a class="skip" href="#explorer">Skip to the results explorer</a>
 <header class="wrap">
-  <p class="eyebrow">Technical report, rebuilt as a page · Ashutosh Pal Singh</p>
+  <p class="eyebrow">Technical report on the public CIC-IDS2017 dataset · Ashutosh Pal Singh</p>
   <h1>Machine-Learning Intrusion Detection on CIC-IDS2017</h1>
   <p class="lede">Machine-learning intrusion detection on CIC-IDS2017. A tuned Random Forest scores <strong>F1 0.996</strong> on a random split, but trained on Monday to Wednesday and tested on Thursday and Friday it falls to <strong>F1 0.145, catching 7.8% of attacks</strong>.</p>
 </header>
@@ -245,7 +252,7 @@ footer { padding: 28px 0 40px; color: var(--ink-3); font-size: 15px; }
     var pLo = +c.precision - half(c.precision), pHi = Math.min(1, +c.precision + half(c.precision));
     var t0 = Math.ceil(rLo * c.support - 1e-9), t1 = Math.min(c.support, Math.floor(rHi * c.support + 1e-9));
     var f0 = Math.max(0, Math.ceil(t0 / pHi - t0 - 1e-9)), f1 = Math.floor(t1 / pLo - t1 + 1e-9);
-    var rng = function (a, b) { return a === b ? fmt(a) : fmt(a) + "–" + fmt(b); };
+    var rng = function (a, b) { return a === b ? fmt(a) : fmt(a) + " to " + fmt(b); };
     return [rng(t0, t1), rng(c.support - t1, c.support - t0), rng(f0, f1)];
   }
 
